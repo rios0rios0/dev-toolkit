@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'refreshed `AGENTS.md`, `.github/copilot-instructions.md`, `.github/skills/code-review/SKILL.md` and `CONTRIBUTING.md` to name `repo.SSHPreflightHost` as what `gist clone` reuses, list `GH_TOKEN` before `GITHUB_TOKEN`, fix the Git Flow guide link and drop capitalised pressure wording'
+time: '2026-12-07T08:21:25.193802549Z'
