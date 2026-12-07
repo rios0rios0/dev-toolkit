@@ -43,7 +43,7 @@ Dev-Toolkit is a Go-based CLI tool (binary: `dev`) that manages Git repositories
 
 ## Validation
 
-### ALWAYS Test These Scenarios After Changes
+### After a Code Change, Check These Scenarios
 1. **Build validation**: `make build` should complete in ~1 second without errors.
 2. **Help commands**: Test `./bin/dev --help` and help for any modified subcommand.
 3. **Clone dry-run**: `./bin/dev repo clone mine --dry-run ~/Development/github.com/rios0rios0`
