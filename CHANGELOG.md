@@ -22,6 +22,15 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.10.21] - 2026-12-09
+
+### Changed
+
+- changed the Go modules `github.com/go-git/go-git/v5` from `v5.19.3` to `v5.19.4` and `github.com/pjbgf/sha1cd` from `v0.7.0` to `v0.8.0`
+- changed the Go modules `github.com/rios0rios0/gitforge/v4` from `v4.9.1` to `v4.9.2`, `github.com/rios0rios0/langforge` from `v1.1.13` to `v1.1.14` and `gitlab.com/gitlab-org/api/client-go/v3` from `v3.59.0` to `v3.62.0`
+- refreshed `AGENTS.md`, `.github/copilot-instructions.md`, `.github/skills/code-review/SKILL.md` and `CONTRIBUTING.md` to name `repo.SSHPreflightHost` as what `gist clone` reuses, list `GH_TOKEN` before `GITHUB_TOKEN`, fix the Git Flow guide link and drop capitalised pressure wording
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [0.10.20] - 2026-12-02
 
 ### Changed
