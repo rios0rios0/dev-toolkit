@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/google/go-github/v93 v93.0.0
 	github.com/rios0rios0/cliforge v0.5.5
-	github.com/rios0rios0/gitforge/v4 v4.9.3
+	github.com/rios0rios0/gitforge/v4 v4.9.4
 	github.com/rios0rios0/langforge v1.1.15
 	github.com/sirupsen/logrus v1.10.2
 	github.com/spf13/cobra v1.10.2
