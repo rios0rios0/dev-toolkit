@@ -57,7 +57,7 @@ dev system cleanup                                              # reclaim disk s
 dev system clear-history                                        # remove shell history and leftover dotfiles
 dev system clear-logs                                           # remove log files older than 5 days (Linux only)
 dev system top5size ~/some/dir                                  # show top 5 largest items in a directory
-dev self-update                                                 # download and install latest release
+dev self-update                                                 # download, verify and install latest release
 dev version                                                     # print current version to stdout
 ```
 
@@ -68,6 +68,7 @@ dev version                                                     # print current 
 ```
 cmd/dev-toolkit/
   main.go                    -- all CLI wiring (Cobra commands, dependency construction, update check)
+  self_update_attestation.go -- build provenance policy `self-update` installs with (signer workflow, floor)
 internal/
   repo/
     git.go                   -- GitRunner interface + DefaultGitRunner (exec.Command wrapper around the resolved git binary)
@@ -163,7 +164,7 @@ internal/
 - **gitforge** -- Multi-provider Git hosting abstractions (GitHub, Azure DevOps, GitLab, Codeberg) and the provider credential chain
 - **go-github** -- GitHub API client (used by `ForkResolver` to get fork parent info)
 - **langforge** -- Language detection, version management, and runtime information (Go, Dart, Node, Python, Java, C#, Ruby, Terraform)
-- **cliforge** -- Self-update mechanism and automatic version check on startup
+- **cliforge** -- Self-update mechanism (verifying each release's checksums and build provenance; `selfUpdateAttestation`, `DEV_ATTESTATION`) and automatic version check on startup
 
 <!-- chlog:start -->
 ## Changelog (chlog) — MANDATORY

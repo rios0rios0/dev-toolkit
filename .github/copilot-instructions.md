@@ -38,7 +38,7 @@ Dev-Toolkit is a Go-based CLI tool (binary: `dev`) that manages Git repositories
 - Project commands: `./bin/dev project {info,use,start,build,lint,test,sast,stop} .`
 - Docker: `./bin/dev docker {ips,reset}`
 - System: `./bin/dev system {cleanup,clear-history,clear-logs,top5size}`
-- Self-update: `./bin/dev self-update`
+- Self-update: `./bin/dev self-update` (installs the latest release once its checksums and build provenance check out; `DEV_ATTESTATION` sets what happens when `gh` cannot verify it)
 - Version: `./bin/dev version`
 
 ## Validation
