@@ -63,7 +63,7 @@ Dev-Toolkit is a Go-based CLI tool (binary: `dev`) that manages Git repositories
 - `internal/system/` -- System utilities: cleanup, clear-history, clear-logs, top5size
 - `internal/executable/` -- Locates external tools (git, docker, ssh, sh) on PATH once per process; runners execute the resolved absolute path
 - `internal/testutil/` -- Test doubles (stubs) and builders for all interfaces
-- `install.sh` -- Installer for GitHub releases, which verifies each archive's checksum and build provenance; `self_update_attestation_test.go` holds its `SIGNER_WORKFLOW` and `BUNDLED_SINCE` to `selfUpdateAttestation`
+- `install.sh` -- Installer for GitHub releases, which verifies each archive's checksum and build provenance; `self_update_attestation_test.go` holds its `SIGNER_WORKFLOW` and `BUNDLED_SINCE` to `selfUpdateAttestation`, and it takes its attestation mode from `--attestation`, `DEV_TOOLKIT_ATTESTATION` or `DEV_ATTESTATION`, in that order
 - `Makefile` -- Build targets and development commands
 
 ### Key Design Patterns
