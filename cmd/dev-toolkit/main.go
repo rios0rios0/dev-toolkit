@@ -747,10 +747,13 @@ func newSelfUpdateCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "self-update",
 		Short: "Update dev-toolkit to the latest version",
-		Long:  "Download and install the latest version of dev-toolkit from GitHub releases.",
-		Args:  cobra.NoArgs,
+		Long: "Download the latest version of dev-toolkit from GitHub releases and install it once the archive " +
+			"matches the release's checksums and gh attestation verify proves its build provenance. " +
+			"DEV_ATTESTATION (auto, require or skip) sets what happens when gh cannot verify it.",
+		Args: cobra.NoArgs,
 		RunE: func(_ *cobra.Command, _ []string) error {
-			c := selfupdate.NewCommand(repoOwner, repoName, binaryName, version)
+			c := selfupdate.NewCommand(repoOwner, repoName, binaryName, version).
+				WithAttestation(selfUpdateAttestation())
 			return c.Execute(dryRun, force)
 		},
 	}
