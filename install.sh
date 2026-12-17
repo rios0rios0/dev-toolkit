@@ -36,6 +36,8 @@
 #   DEV_TOOLKIT_FORCE         Force installation (true/false, default: false)
 #   DEV_TOOLKIT_DRY_RUN       Dry run mode (true/false, default: false)
 #   DEV_TOOLKIT_ATTESTATION   Build provenance check (auto/require/skip, default: auto)
+#   DEV_ATTESTATION           The same, read when DEV_TOOLKIT_ATTESTATION is unset: the
+#                             variable dev self-update reads, so one sets both
 #
 
 set -e
@@ -69,7 +71,8 @@ INSTALL_DIR="${DEV_TOOLKIT_INSTALL_DIR:-$DEFAULT_INSTALL_DIR}"
 VERSION="${DEV_TOOLKIT_VERSION:-latest}"
 FORCE="${DEV_TOOLKIT_FORCE:-false}"
 DRY_RUN="${DEV_TOOLKIT_DRY_RUN:-false}"
-ATTESTATION="${DEV_TOOLKIT_ATTESTATION:-auto}"
+# DEV_ATTESTATION is the variable dev self-update reads, so one variable sets both
+ATTESTATION="${DEV_TOOLKIT_ATTESTATION:-${DEV_ATTESTATION:-auto}}"
 # Whether the build provenance of the archive is verified, which plan_attestation
 # and find_attestation decide
 VERIFY_ATTESTATION="false"
@@ -129,6 +132,7 @@ ENVIRONMENT VARIABLES:
     DEV_TOOLKIT_FORCE         Force installation (true/false)
     DEV_TOOLKIT_DRY_RUN       Dry run mode (true/false)
     DEV_TOOLKIT_ATTESTATION   Build provenance check (auto/require/skip)
+    DEV_ATTESTATION           The same, when DEV_TOOLKIT_ATTESTATION is unset (dev self-update reads it)
 
 EXAMPLES:
     $0
