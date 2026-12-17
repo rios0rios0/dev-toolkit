@@ -22,6 +22,19 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-17
+
+### Added
+
+- added the `id-token: write` and `attestations: write` grants to the CI/CD workflow, so the shared Go binary pipeline attests the build provenance of each release's archives with GitHub artifact attestations, verifiable with `gh attestation verify <archive> --repo rios0rios0/dev-toolkit --signer-workflow rios0rios0/pipelines/.github/workflows/go-binary.yaml`
+- added the build provenance check to `self-update`: from `0.11.0` on, `dev self-update` installs a release only once `gh attestation verify` proves that the Go binary workflow of `rios0rios0/pipelines` built it, from the `attestation.jsonl` of the release with no token, or through the GitHub API when `gh` holds one; `DEV_ATTESTATION` sets what happens when `gh` cannot verify it
+
+### Changed
+
+- changed the Go module `github.com/rios0rios0/cliforge` from `v0.5.6` to `v0.6.0`
+- changed the Go modules `github.com/go-git/go-git/v5` from `v5.19.4` to `v5.19.5` and `gitlab.com/gitlab-org/api/client-go/v3` from `v3.68.0` to `v3.69.0`
+- changed the Go modules `github.com/rios0rios0/cliforge` from `v0.5.5` to `v0.5.6`, `github.com/rios0rios0/gitforge/v4` from `v4.9.3` to `v4.9.4` and `github.com/rios0rios0/langforge` from `v1.1.15` to `v1.1.16`
+
 ## [0.10.22] - 2026-12-16
 
 ### Changed
