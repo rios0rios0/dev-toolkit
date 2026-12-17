@@ -68,7 +68,7 @@ dev version                                                     # print current 
 ```
 cmd/dev-toolkit/
   main.go                    -- all CLI wiring (Cobra commands, dependency construction, update check)
-  self_update_attestation.go -- build provenance policy `self-update` installs with (signer workflow, floor)
+  self_update_attestation.go -- build provenance policy `self-update` installs with (signer workflow, floor), which its test holds `install.sh` to
 internal/
   repo/
     git.go                   -- GitRunner interface + DefaultGitRunner (exec.Command wrapper around the resolved git binary)
