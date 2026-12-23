@@ -1,3 +1,0 @@
-kind: 'Added'
-body: 'added `DEV_ATTESTATION`, the variable `dev self-update` reads, to `install.sh`: when neither `--attestation` nor `DEV_TOOLKIT_ATTESTATION` is set, it sets the build provenance check of the script too, so one variable sets both'
-time: '2026-12-17T22:54:08.702209409Z'
