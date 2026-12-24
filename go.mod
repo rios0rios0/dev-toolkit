@@ -4,9 +4,9 @@ go 1.27.5
 
 require (
 	github.com/google/go-github/v93 v93.0.0
-	github.com/rios0rios0/cliforge v0.6.0
-	github.com/rios0rios0/gitforge/v4 v4.10.0
-	github.com/rios0rios0/langforge v1.1.16
+	github.com/rios0rios0/cliforge v0.7.0
+	github.com/rios0rios0/gitforge/v4 v4.11.0
+	github.com/rios0rios0/langforge v1.2.0
 	github.com/sirupsen/logrus v1.10.2
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1
@@ -28,7 +28,7 @@ require (
 	github.com/pjbgf/sha1cd v0.8.0 // indirect
 	github.com/sergi/go-diff v1.4.5 // indirect
 	github.com/spf13/pflag v1.1.0 // indirect
-	gitlab.com/gitlab-org/api/client-go/v3 v3.70.1 // indirect
+	gitlab.com/gitlab-org/api/client-go/v3 v3.72.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/mod v0.44.0 // indirect
 	golang.org/x/net v0.65.0 // indirect
