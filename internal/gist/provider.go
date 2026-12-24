@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	gh "github.com/google/go-github/v93/github"
+	gh "github.com/google/go-github/v94/github"
 	credentialEntities "github.com/rios0rios0/gitforge/v4/pkg/credentials/domain/entities"
 	credentialInfra "github.com/rios0rios0/gitforge/v4/pkg/credentials/infrastructure"
 	globalEntities "github.com/rios0rios0/gitforge/v4/pkg/global/domain/entities"

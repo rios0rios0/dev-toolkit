@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	gh "github.com/google/go-github/v93/github"
+	gh "github.com/google/go-github/v94/github"
 )
 
 // GitHubForkResolver implements ForkResolver using the GitHub API.

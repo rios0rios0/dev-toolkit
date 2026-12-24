@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'changed the imports and the module requirement of `github.com/google/go-github/v93` to `github.com/google/go-github/v94`'
+time: '2026-12-24T09:06:07.006151221Z'
