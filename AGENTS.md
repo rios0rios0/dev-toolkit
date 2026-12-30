@@ -23,43 +23,15 @@ The Makefile includes shared targets from `$(HOME)/Development/github.com/rios0r
 
 ## Usage
 
-```bash
-dev repo clone mine ~/Development/github.com/rios0rios0        # clone missing repos
-dev repo clone mine --dry-run                                   # preview without cloning
-dev repo sync ~/Development/github.com/rios0rios0               # sync all repos
-dev repo fork-sync ~/Development/github.com/rios0rios0          # sync forks with upstream
-dev repo fork-sync ~/Development/github.com/rios0rios0 --dry-run # preview fork sync
-dev repo prune ~/Development/github.com/rios0rios0              # delete merged branches
-dev repo prune ~/Development/github.com/rios0rios0 --dry-run    # preview without deleting
-dev repo worktree list ~/Development/github.com/rios0rios0      # list linked worktrees + classification
-dev repo worktree prune ~/Development/github.com/rios0rios0     # remove disposable worktrees (prompts)
-dev repo worktree prune ~/Development/github.com/rios0rios0 --dry-run  # preview without removing
-dev repo worktree prune ~/Development/github.com/rios0rios0 --yes     # remove without prompting
-dev repo clone mine --prune-worktrees                           # clone, then clean up worktrees
-dev repo mirror mine ~/Development/github.com/rios0rios0        # create Codeberg pull mirrors
-dev repo failover ~/Development/github.com/rios0rios0           # switch repos to Codeberg primary
-dev repo restore ~/Development/github.com/rios0rios0            # restore GitHub as primary remote
-dev gist clone mine ~/Development/gist.github.com/rios0rios0    # clone missing GitHub gists (slug from description)
-dev gist clone mine ~/Development/gist.github.com/rios0rios0 --dry-run # preview without cloning
-dev gist sync ~/Development/gist.github.com/rios0rios0          # sync all gists
-dev project info .                                              # detect language and show info
-dev project use .                                               # print version switch commands (eval it)
-dev project start .                                             # run project start command (with .dev.yaml deps)
-dev project build .                                             # run project build commands
-dev project lint .                                              # run lint commands via langforge
-dev project test .                                              # run test commands via langforge
-dev project sast .                                              # run SAST suite (CodeQL, Semgrep, Trivy, Hadolint, Gitleaks)
-dev project stop .                                              # run project stop command (with .dev.yaml deps)
-dev docker ips                                                  # list container IP addresses
-dev docker reset                                                # stop all, prune everything
-dev docker reset --dry-run                                      # preview without executing
-dev system cleanup                                              # reclaim disk space (caches, transient state)
-dev system clear-history                                        # remove shell history and leftover dotfiles
-dev system clear-logs                                           # remove log files older than 5 days (Linux only)
-dev system top5size ~/some/dir                                  # show top 5 largest items in a directory
-dev self-update                                                 # download, verify and install latest release
-dev version                                                     # print current version to stdout
-```
+`dev --help` and `dev <command> --help` list every command and flag. Commands that take a root expect a workspace such as `~/Development/github.com/rios0rios0` (repositories) or `~/Development/gist.github.com/rios0rios0` (gists); `repo clone`, `repo mirror` and `gist clone` also take an SSH alias first (`dev repo clone mine <root>`).
+
+What the help output does not make obvious:
+
+- `dev project use .` prints shell commands; run it through `eval` to switch versions.
+- `dev project start .` and `dev project stop .` also start and stop the projects listed as dependencies in `.dev.yaml`.
+- `dev repo worktree prune` prompts before each removal unless given `--yes`; `dev repo clone --prune-worktrees` also cleans up worktrees after cloning.
+- `dev system clear-logs` is registered only on Linux.
+- `--dry-run` previews `repo clone`, `repo fork-sync`, `repo prune`, `repo worktree prune`, `repo mirror`, `gist clone`, `docker reset`, `system cleanup`, `system clear-history`, `system clear-logs` and `self-update`.
 
 `repo sync`, `repo failover`, `repo restore` and `gist sync` have no `--dry-run`: they rebase, make WIP commits, push, or rename remotes in every repository under the root. Never run them as smoke tests against a real workspace.
 
@@ -157,7 +129,7 @@ internal/
 - **Dependency injection**: Business logic accepts interfaces (`GitRunner`, `ForgeProvider`, `ForkResolver`, gitforge's `CredentialResolver`, `gist.Provider`, `SASTTool`, `LanguageDetector`, `CommandRunner`, `ConfigReader`, `docker.Runner`, `system.Runner`, `FileSystem`, `io.Writer`) for testability
 - **Project dependencies**: `.dev.yaml` declares relative paths to dependent projects; resolved via DFS topological sort with cycle detection
 - **Automatic update check**: On startup (via cliforge), skipped for `version`, `self-update`, shell completion (`completion` and cobra's hidden `__complete`, which run on every shell start and TAB press), and local dev builds
-- **No switch/case**: All dispatch uses mapper pattern (maps of string -> value/function)
+- **No switch/case on a key**: Dispatch on a string key (provider names, version managers) uses the mapper pattern (maps of string -> value/function). The only `switch` statements are tagless `switch {}` blocks over conditions, such as the per-status result tallies in `repo` and `gist`
 
 ### Dependencies
 
